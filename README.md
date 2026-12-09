@@ -1,4 +1,4 @@
-# Repository: Statistical analysis code for RNA-seq, immunohistochemistry (IHC) and graph production
+# Repository: RNA-seq analysis, figure generation and legacy IHC macros
 
 ## Title of the study
 
@@ -16,16 +16,16 @@
 
 ## Short summary of the study
 
-The study combines bulk RNA-sequencing of post-mortem human brain tissue from a local biorepository (n = 63 samples across eight regions) with external validation in the GTEx v8 cohort (n = 962 samples across five regions) to chart the expression landscape of the 239-member core matrisome in the ageing human brain. Hippocampus emerges as a major ECM outlier, with 114 matrisome genes—dominated by ECM glycoproteins—up-regulated relative to seven other regions. Within this ECM landscape, SLIT1–3 and their receptor ROBO2 rank among the most strongly enriched signatures and show robust co-expression, identifying a hippocampus-centric, age-labile SLIT–ROBO2 module.
+The study combines bulk RNA-sequencing of post-mortem human brain tissue from a local biorepository (n = 63 samples across eight regions) with an independent regional comparison in the GTEx v8 cohort (n = 315 samples across five regions) to chart the expression landscape of the 239-member core matrisome in the ageing human brain. Hippocampus emerges as a major ECM outlier, with 114 matrisome genes—dominated by ECM glycoproteins—up-regulated relative to seven other regions. Within this ECM landscape, SLIT1–3 and their receptor ROBO2 rank among the most strongly enriched signatures and show robust co-expression, identifying a hippocampus-centric, age-labile SLIT–ROBO2 module.
 
-Age-stratified analyses in GTEx (younger < 60 years vs older ≥ 60 years) reveal a concerted late-life decline of SLIT–ROBO2 expression, accompanied by downregulation of the PAK–LIMK–cofilin arm of the pathway that stabilises F-actin. This suggests that attenuation of SLIT–ROBO2 signalling weakens synaptic scaffolding and contributes to hippocampal vulnerability during cognitive ageing. Immunohistochemistry (IHC) and exploratory western blotting further support region-specific gradients and subcellular compartmentalisation of SLIT1–3 and ROBO2 proteins across hippocampus, cortex, cerebellum, hypothalamus and substantia nigra.
+Age-stratified analyses in GTEx (younger < 60 years vs older ≥ 60 years) reveal a concerted late-life decline of SLIT–ROBO2 expression, accompanied by downregulation of the PAK–LIMK–cofilin arm of the pathway that stabilises F-actin. This suggests that attenuation of SLIT–ROBO2 signalling weakens synaptic scaffolding and contributes to hippocampal vulnerability during cognitive ageing. Immunohistochemistry (IHC) and western blotting are reported as exploratory, qualitative observations in the electronic supplementary material (Supplementary Figures 1–3).
 
 This repository provides:
 
 * **RNA-seq analysis code** for preprocessing, normalisation, differential expression, pathway-level summaries and figure generation for both the local biorepository and GTEx cohorts.
-* **IHC analysis code** (ImageJ/Fiji macros) for image preprocessing, colour deconvolution, ROI quantification, statistical analyses and visualisation.
+* **Legacy ImageJ/Fiji macros** for IHC image preprocessing, colour deconvolution and region-of-interest (ROI) measurement.
 * **Graph production scripts** R files for generating plots, heatmaps and related figures from the processed RNA-seq outputs.
-* **Header files and example outputs** that document the structure of all input tables and reproduce the numerical source data underlying Figures 1–4 and Supplementary Figures 1–3 of the paper.
+* **Header files and example outputs** that document expected input formats for the RNA-seq analyses and plots.
 
 ---
 
@@ -33,24 +33,23 @@ This repository provides:
 
 ### Data availability and how to request data
 
-The RNA-seq data analysed in this study can be found in GEO under submission Series GSE311762.
+The local RNA-seq data are available from [GEO Series GSE311762](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311762).
 
-* **Local biorepository RNA-seq and protein data**
-  * Local transcriptomic data comprise 63 post-mortem brain samples across eight regions (CER, HCP, HTL, SN, TEMP, OCC, FRO, PAR), sequenced as 3′ mRNA libraries and processed to gene-level counts. Demographic and clinical metadata include sex, age, post-mortem interval, cause of death, comorbidities and lifestyle factors. IHC and western blot data were generated on matched regions from independent donors.
-  * These data are governed by institutional ethics approvals and cannot be shared directly via this repository. Researchers interested in accessing the underlying raw or processed data should contact the corresponding author, who can provide guidance on the necessary ethics approvals and data-use agreements with the institutional biobank.
+* **Local biorepository RNA-seq data**
+  * Local transcriptomic data comprise 63 post-mortem brain samples across eight regions (CER, HCP, HTL, SN, TEMP, OCC, FRO, PAR), sequenced as 3′ mRNA libraries and processed to gene-level counts. Demographic and clinical metadata include sex, age, post-mortem interval, cause of death, comorbidities and lifestyle factors.
 * **GTEx v8 RNA-seq data**
-  * External validation analyses use GTEx v8 bulk RNA-seq data from five brain regions (CER, FRO, HCP, HTL and SN), including both a paired subset for regional comparisons and a larger age-stratified cohort (< 60 vs ≥ 60 years).
-  * Access to GTEx RNA-seq data should be requested via the GTEx/dbGaP portal, following their controlled-access procedures.
+  * GTEx v8 analyses used five brain regions (CER, FRO, HCP, HTL and SN). The paired cohort comprised 315 samples from 63 donors. The unpaired sex-sensitivity and grouped-age analyses used 962 samples from 313 donors.
+  * Public inputs are available through the GTEx portal. Requests for restricted files follow the GTEx/dbGaP access procedures.
 * **IHC images and western blots**
-  * Brightfield IHC images (SLIT1–3, ROBO2) and western blot data were generated from paraffin-embedded or frozen tissue from three donors per region, after quality-control exclusions. High-resolution images, raw microscope files and full western blot scans are governed by biobank and ethics regulations and are not deposited here.
+  * Supplementary Figures 1–3 present representative IHC and western blot images. High-resolution images, raw microscope files and full western blot scans are governed by biobank and ethics regulations and are not deposited here.
 
-Researchers aiming to reproduce the analyses should:
+Researchers aiming to rerun the RNA-seq analyses should:
 
-1. Obtain access to GTEx v8 count-level data for the relevant brain regions via the GTEx/dbGaP procedures.
+1. Obtain GTEx v8 count-level data and sample attributes for the relevant brain regions from the GTEx portal.
 2. Access the local biorepository RNA-seq in GEO.
 3. Use the **header files and example tables** in this repository to confirm that their locally obtained datasets match the expected input structure before running the scripts.
 
-This repository is designed so that, once equivalent raw or count-level data and IHC images are obtained from the original sources, all analyses and figures/tables in the paper can be regenerated using the scripts provided here.
+The scripts support the RNA-seq analyses and selected panels in Figures 2–4. Figure 1 is a workflow schematic, and Supplementary Figures 1–3 present assay images.
 
 ---
 
@@ -64,28 +63,28 @@ Note that we do not provide separate header-only files for the original GTEx cou
 
 Header/example files in `Headers/Statistics RNA-Seq/` document the expected input structure for each R script. All header files are provided as comma-separated values (`.csv`) and include either only the header row or the header plus a small number of anonymised example rows.
 
-* **`AgeDifferentialExpression_Matrisome_Genes_ByTissue_Headers.csv`**\
+* **`AgeDifferentialExpression_Matrisome_Genes_ByTissue Headers.csv`**\
   Structure of the input matrices used by `AgeDifferentialExpression_Matrisome_Genes_ByTissue.R` for age-stratified matrisome analyses.
   * `Age Bracket`: Age group label for each sample (e.g. `20–59`, `60–79`).\
     *Unit:* years, grouped into categorical brackets.
   * One column per gene (e.g. `SEMA3F`, `WNT16`, `PLXND1`, …): normalised expression values for matrisome genes in the tissue under analysis, with column names given as HGNC gene symbols.\
     *Unit:* DESeq2 size-factor–normalised counts (dimensionless, relative expression scale).
   * Each row corresponds to a single sample within a given tissue.
-* **`TwoGroupDE_AllGenes_Parallelized_Headers.csv`**\
+* **`TwoGroupDE_AllGenes_Parallelized Headers.csv`**\
   Structure of the input matrices used by `TwoGroupDE_AllGenes_Parallelized.R` for general two-group comparisons. The layout matches the file above and can be reused whenever a binary grouping variable is available.
   * `Age Bracket` (or another grouping variable, depending on the analysis): group label for each sample.\
     *Unit:* categorical.
   * One column per gene (HGNC gene symbol): normalised expression values for all genes included in the analysis.\
     *Unit:* same expression scale used for the corresponding dataset (typically DESeq2-normalised counts; dimensionless).
   * Each row corresponds to one sample.
-* **`EnsemblID_to_GeneSymbol_Mapping_biomaRt_Headers.csv`**\
+* **`EnsemblID_to_GeneSymbol_Mapping_biomaRt Headers.csv`**\
   Structure of gene-level expression tables accepted by `EnsemblID_to_GeneSymbol_Mapping_biomaRt.R` when adding HGNC symbols to Ensembl IDs.
   * `ensembl_gene_id`: Ensembl gene identifier without version suffix (e.g. `ENSG00000223972`).\
     *Unit:* identifier (no unit).
   * One column per sample (e.g. `GTEX.1192X.0011.R10a.SM.DO941`, `GTEX.11DXW.0011.R1a.SM.DNZZD`, …): expression values or other gene-level statistics that will be carried through unchanged when gene symbols are appended.\
     *Unit:* depends on the upstream pipeline (for the provided example: DESeq2 normalised counts, dimensionless).
   * Each row corresponds to a single gene.
-* **`Limma_DifferentialExpression_BrainSites_SVA_SOM_data_Headers.csv`**\
+* **`Limma_DifferentialExpression_BrainSites_SVA_SOM data Headers.csv`**\
   Structure of the gene-by-sample count matrix used by `Limma_DifferentialExpression_BrainSites_SVA_SOM.R`.
   * `Unnamed: 0`: Gene identifier (gene symbol as used in the DGEList object, e.g. `A1BG`, `A2M`).\
     *Unit:* identifier (no unit).
@@ -94,7 +93,7 @@ Header/example files in `Headers/Statistics RNA-Seq/` document the expected inpu
   * One column per sample (e.g. `10_S10`, `11_S11`, …, `63_S63`): raw gene-level counts per sample.\
     *Unit:* integer read counts per gene.
   * Each row corresponds to a single gene.
-* **`Limma_DifferentialExpression_BrainSites_SVA_SOM_pData_Headers.csv`**\
+* **`Limma_DifferentialExpression_BrainSites_SVA_SOM pData Headers.csv`**\
   Structure of the sample-level metadata (phenotype data frame) used together with the matrix above.
   * `Unnamed: 0`: Sample identifier matching the column names in the count matrix (e.g. `X10_S10`).\
     *Unit:* identifier (no unit).
@@ -108,7 +107,7 @@ Header/example files in `Headers/Statistics RNA-Seq/` document the expected inpu
     *Unit:* years.
   * `DM2`: Indicator of type 2 diabetes status (`Y` / `N`).\
     *Unit:* categorical (yes/no).
-* **`PostHoc_BH_and_Fisher_CombinedPvalues_Headers.csv`**\
+* **`PostHoc_BH_and_Fisher_CombinedPvalues Headers.csv`**\
   Structure of wide tables used by `PostHoc_BH_and_Fisher_CombinedPvalues.R` when aggregating gene-level measures across brain regions or related contrasts.
   * `Brain Site`: Gene identifier (for the example file, an HGNC gene symbol such as `SEMA3F`, `WNT16`, `PLXND1`, …).\
     *Unit:* identifier (no unit).
@@ -116,43 +115,11 @@ Header/example files in `Headers/Statistics RNA-Seq/` document the expected inpu
     *Unit:* gene-level summary statistics (e.g. normalised expression values or other continuous measures) on the scale produced by the preceding analysis step; dimensionless.
   * Each row corresponds to one gene.
 
-#### IHC header files
-
-All IHC macros run on .TIFF images, not on spreadsheets.
-
-Quantitative measurements exported from ImageJ/Fiji are subsequently analysed in R; below we describe the expected structure of the corresponding tables:
-
-* **`IHC_ROI_measurements_header.tsv`**\
-  ROI-level measurements exported from ImageJ/Fiji after running the colour deconvolution and measurement macros. Typical columns include:
-  * `Image` or `File`: image filename.\
-    *Unit:* identifier (no unit).
-  * `ROI` or `Label`: region-of-interest identifier.\
-    *Unit:* identifier (no unit).
-  * `Area`: area of the ROI in square micrometres.\
-    *Unit:* µm².
-  * `Mean` or `Mean_intensity`: mean pixel intensity within the ROI for the stain of interest.\
-    *Unit:* arbitrary intensity units (a.u.).
-  * Additional columns may include standard ImageJ measurement outputs (e.g. `Min`, `Max`, `StdDev`) depending on which options were selected in the *Set Measurements* dialog.\
-    *Unit:* as defined by ImageJ (dimensionless or a.u.).
-* **`IHC_SummaryPerCase_header.tsv`**\
-  Per-case and per-region summaries derived from the ROI-level tables and used as input for IHC statistical analyses in R. Typical columns include:
-  * `CaseID`: donor/case identifier.\
-    *Unit:* identifier (no unit).
-  * `Region`: brain region or anatomical subregion (e.g. hippocampus, cortex, cerebellum).\
-    *Unit:* categorical.
-  * `Marker`: stain or antibody (e.g. `SLIT1`, `SLIT2`, `SLIT3`, `ROBO2`).\
-    *Unit:* categorical.
-  * `Metric`: summary measure name (e.g. mean positive area, H-score, mean intensity).\
-    *Unit:* categorical label.
-  * `Value`: numerical summary statistic for the given case/region/marker/metric.\
-    *Unit:* depends on the metric (e.g. µm² for area-based metrics, a.u. for intensity-based metrics, dimensionless for H-scores).
-  * Optional columns can store additional covariates used in the analyses (e.g. age group, diagnosis) as categorical variables.
-
 #### Graph header files
 
-Header/example files in `Headers/Graphs/` also define the structure of the tables used as direct numerical source data for the lollipop plots and heatmaps generated by the scripts in `code/`. Each file is a `.csv` containing the minimum set of columns needed to recreate the corresponding figure panel (plus, where appropriate, a few anonymised example rows).
+Header/example files in `Headers/Graphs/` also define the structure of the tables used as direct numerical source data for the lollipop plots and heatmaps generated by the scripts in `Code/Graphs/`. Each file is a `.csv` containing the minimum set of columns needed to recreate the corresponding figure panel (plus, where appropriate, a few anonymised example rows).
 
-* **`GTEx_Age_Lollipop_ByMatrisomeType_Headers.csv`**\
+* **`GTEx_Age_Lollipop_ByMatrisomeType Headers.csv`**\
   Structure of the per-gene statistics tables used by `GTEx_Age_Lollipop_ByMatrisomeType.R` for age-stratified matrisome lollipop plots.
   * `gene`: HGNC gene symbol (e.g. `COL25A1`, `RSPO3`, `PCSK5`).\
     *Unit:* identifier (no unit).
@@ -167,7 +134,7 @@ Header/example files in `Headers/Graphs/` also define the structure of the table
   * `Fishers_combined_p`: Fisher’s combined p-value summarising evidence across related tests for each gene.\
     *Unit:* probability (0–1, dimensionless; smaller values indicate stronger aggregate evidence).
   * Each row corresponds to a single gene.
-* **`GTEx_Age_Lollipop_Combined_MatrisomeAndSites_A_Headers.csv`**\
+* **`GTEx_Age_Lollipop_Combined_MatrisomeAndSites A Headers.csv`**\
   Structure of the summary tables used by `GTEx_Age_Lollipop_Combined_MatrisomeAndSites.R` to generate the panel that combines matrisome type with an across-site summary.
   * `gene`: HGNC gene symbol.\
     *Unit:* identifier (no unit).
@@ -176,7 +143,7 @@ Header/example files in `Headers/Graphs/` also define the structure of the table
   * `Fishers_combined_p`: Fisher’s combined p-value across site-specific or related age tests, used to rank genes within each matrisome type.\
     *Unit:* probability (0–1, dimensionless).
   * Each row corresponds to one gene and provides the statistics used to position that gene in the combined matrisome-type lollipop plot.
-* **`GTEx_Age_Lollipop_Combined_MatrisomeAndSites_B_Headers.csv`**\
+* **`GTEx_Age_Lollipop_Combined_MatrisomeAndSites B Headers.csv`**\
   Structure of the per-site summary tables used by `GTEx_Age_Lollipop_Combined_MatrisomeAndSites.R` to generate the panel that displays site-wise adjusted p-values.
   * `Brain Site`: Brain region label (e.g. `HCP`, `HTL`, `FRO`, `CER`, `SN`).\
     *Unit:* categorical.
@@ -185,7 +152,7 @@ Header/example files in `Headers/Graphs/` also define the structure of the table
   * `Adjusted_P_Value`: Multiple-testing–corrected p-value (e.g. Benjamini–Hochberg FDR) for the age comparison within the indicated brain site and gene.\
     *Unit:* probability (0–1, dimensionless).
   * Each row corresponds to one gene–site pair.
-* **`Matrisome_Zscore_Heatmap_BrainSites_Headers.csv`**\
+* **`Matrisome_Zscore_Heatmap_BrainSites Headers.csv`**\
   Structure of the expression matrices used by `Matrisome_Zscore_Heatmap_BrainSites.R` to generate heatmaps of matrisome expression across brain sites.
   * `Group`: Matrisome group label for each gene (e.g. `ECM Glycoproteins`, `ECM Regulators`, `Proteoglycans`, `Collagens`, `Secreted Factors`).\
     *Unit:* categorical.
@@ -194,7 +161,7 @@ Header/example files in `Headers/Graphs/` also define the structure of the table
   * Columns beginning with brain-region prefixes such as `CER`, `SUB`, `HTL`, `HCP`, `TEMP`, `OCC`, `FRO`, `PAR`, `SN` (with optional numeric suffixes `.1`, `.2`, …) contain expression values per donor and region, for example `CER`, `CER.1`, …, `CER.7` for cerebellar samples and `PAR`, `PAR.1`, …, `PAR.15` for parietal cortex samples.\
     *Unit:* expression values on the same scale as the upstream pipeline (e.g. normalised counts; dimensionless). These columns are subsequently centred and scaled (Z-scored) by the plotting script when building the heatmap.
   * Each row corresponds to a single gene; each column after `Gene` corresponds to a region-specific replicate used to build the heatmap.
-* **`ROBO_Pathway_Age_ZscoreHeatmap_Headers.csv`**\
+* **`ROBO_Pathway_Age_ZscoreHeatmap Headers.csv`**\
   Structure of the age-stratified expression tables used by `ROBO_Pathway_Age_ZscoreHeatmap.R` for SLIT–ROBO pathway heatmaps.
   * `Group`: Pathway branch label (e.g. `Ena/VASP`, `LIMK`) or functional submodule within the SLIT–ROBO signalling cascade.\
     *Unit:* categorical.
@@ -211,7 +178,7 @@ Header/example files in `Headers/Graphs/` also define the structure of the table
 
 ## Software environment: code and package versions
 
-All analyses were performed using **R** and **ImageJ/Fiji**, with additional graphical work in **GraphPad Prism**.
+RNA-seq analyses used **R**, with additional graphical work in **GraphPad Prism**. The legacy IHC macros use **ImageJ/Fiji**.
 
 * **R:** `R version 4.4.1` with Bioconductor (e.g. `Bioconductor 3.20`).
 * **ImageJ/Fiji:** Fiji distribution (ImageJ 1.54g) with the built-in *Colour Deconvolution* plugin.
@@ -223,7 +190,7 @@ All analyses were performed using **R** and **ImageJ/Fiji**, with additional gra
     `org.Hs.eg.db`, `AnnotationDbi`, `tximport`, `biomaRt`, `readr`, `readxl`, `data.table`, `openxlsx`
   * Data handling and I/O:\
     `dplyr`, `tidyr`
-  * Effect size and statistics helpers (RNA-seq and IHC):\
+  * Effect size and statistics helpers (RNA-seq):\
     `effsize`, `rstatix`, `gtools`
   * Visualisation:\
     `ggplot2`, `pheatmap`, `randomcoloR`, `ggbiplot`
@@ -257,19 +224,20 @@ All analyses were performed using **R** and **ImageJ/Fiji**, with additional gra
 │       └── ROBO_Pathway_Age_ZscoreHeatmap.R
 ├── Headers/
 │   ├── Statistics RNA-Seq/
-│   │   ├── Limma_DifferentialExpression_BrainSites_SVA_SOM_pData_Headers.csv
-│   │   ├── AgeDifferentialExpression_Matrisome_Genes_ByTissue_Headers.csv
-│   │   ├── EnsemblID_to_GeneSymbol_Mapping_biomaRt_Headers.csv
-│   │   ├── TwoGroupDE_AllGenes_Parallelized_Headers.csv
-│   │   ├── Limma_DifferentialExpression_BrainSites_SVA_SOM_data_Headers.csv
-│   │   └── PostHoc_BH_and_Fisher_CombinedPvalues_Headers.csv
+│   │   ├── Limma_DifferentialExpression_BrainSites_SVA_SOM pData Headers.csv
+│   │   ├── AgeDifferentialExpression_Matrisome_Genes_ByTissue Headers.csv
+│   │   ├── EnsemblID_to_GeneSymbol_Mapping_biomaRt Headers.csv
+│   │   ├── TwoGroupDE_AllGenes_Parallelized Headers.csv
+│   │   ├── Limma_DifferentialExpression_BrainSites_SVA_SOM data Headers.csv
+│   │   └── PostHoc_BH_and_Fisher_CombinedPvalues Headers.csv
 │   └── Graphs/
-│       ├── GTEx_Age_Lollipop_Combined_MatrisomeAndSites_A_Headers.csv
-│       ├── ROBO_Pathway_Age_ZscoreHeatmap_Headers.csv
-│       ├── GTEx_Age_Lollipop_Combined_MatrisomeAndSites_B_Headers.csv
-│       ├── Matrisome_Zscore_Heatmap_BrainSites_Headers.csv
-│       └── GTEx_Age_Lollipop_ByMatrisomeType_Headers.csv
-└── README_v3.md
+│       ├── GTEx_Age_Lollipop_Combined_MatrisomeAndSites A Headers.csv
+│       ├── ROBO_Pathway_Age_ZscoreHeatmap Headers.csv
+│       ├── GTEx_Age_Lollipop_Combined_MatrisomeAndSites B Headers.csv
+│       ├── Matrisome_Zscore_Heatmap_BrainSites Headers.csv
+│       └── GTEx_Age_Lollipop_ByMatrisomeType Headers.csv
+├── Resubmission additions/
+└── README.md
 ```
 
 ### Code files
@@ -314,7 +282,7 @@ Below we summarise the purpose of each script. All scripts are **annotated with 
   * **Key steps:** assemble a DGEList and apply TMM normalisation; filter lowly expressed genes; run voom to obtain log2-CPM and precision weights; use SVA to estimate unmodelled technical variation and build an extended design; fit limma models; construct all pairwise contrasts between brain sites; summarise numbers of differentially expressed genes; generate heatmaps of differentially expressed genes; perform SOM clustering (`supraHex`) to identify expression patterns; run GO/KEGG/MSigDB enrichment; compute GSVA scores and ICA on expression matrices.
   * **Output:** Differential expression tables, SOM cluster assignments, enrichment results, GSVA scores and ICA-based summaries, which constitute the source data for figures/tables involving site-specific patterns and pathway-level analyses.
 
-#### IHC image analysis and statistical scripts
+#### Legacy IHC image-processing macros
 
 * **`Code/Statistics IHQ/IHC_Background_Removal.ijm`**\
   ImageJ/Fiji macro used to harmonise pale, low-stain tissue images while keeping the background pure white.
@@ -328,14 +296,9 @@ Below we summarise the purpose of each script. All scripts are **annotated with 
   * **Input/Output:** Reads full-resolution TIFF images and writes cropped TIFFs suitable for downstream deconvolution and measurement.
 * **`Code/Statistics IHQ/ImageJ_ColorDeconvolution_BatchMeasurements.ijm`**\
   ImageJ/Fiji macro to perform colour deconvolution and batch measurements on all images in a folder.
-  * **Purpose:** Separate stains (e.g. haematoxylin and DAB) and extract quantitative measurements per image/ROI for use in statistical analyses.
+  * **Purpose:** Separate stains (e.g. haematoxylin and DAB) and extract measurements per image or ROI.
   * **Key steps:** prompt for an input folder; iterate over eligible images; run colour deconvolution (e.g. built-in *Colour Deconvolution* command) with the relevant stain matrix; generate stain-specific images; apply ROIs (from ROI Manager or pre-saved ROI sets) and call `Measure` on the desired channels; append results to the ImageJ *Results* table for export.
-  * **Input/Output:** Reads cropped IHC images and produces ROI-level measurements (e.g. area, mean intensity) that are exported as tab-delimited tables and used as input to the R IHC statistics scripts.
-* **`code/IHC_Statistics_SummarisePerCase_And_GroupComparisons.R`**\
-  Main R script for IHC statistical analyses.
-  * **Purpose:** Convert ROI-level measurements into biologically interpretable per-case/per-region metrics and perform the statistical summaries reported in the manuscript.
-  * **Key steps:** import ROI-level tables produced by ImageJ; compute summary statistics per stain/region/case (e.g. mean or median positive area, H-score); merge with clinical/phenotype data (e.g. age group, diagnosis, region); compute descriptive statistics and effect sizes as appropriate; correct for multiple testing (e.g. Benjamini–Hochberg) when inferential analyses are run; export tidy tables ready to be used as figure/table source data.
-  * **Output:** Tidy per-case and per-region summary tables used as numerical source data for IHC figures and tables.
+  * **Input/Output:** Reads cropped IHC images and records ROI-level measurements (e.g. area, mean intensity) in the ImageJ *Results* table.
 
 #### Figure generation scripts (RNA-seq)
 
@@ -366,26 +329,23 @@ Below we summarise the purpose of each script. All scripts are **annotated with 
 
 ## Instructions for users to run the software
 
-This section outlines a typical workflow to reproduce the analyses after obtaining the relevant data.
+This section outlines a typical workflow for running the RNA-seq analyses after obtaining the relevant data.
 
 ### 1. Clone the repository and set up software
 
 * Clone or download this repository.
 * Install the required R packages listed above (e.g. using `install.packages` and `BiocManager::install` as appropriate).
-* Install Fiji (ImageJ distribution) and verify that the *Colour Deconvolution* plugin is available.
+* To run the legacy IHC macros, install Fiji and verify that the *Colour Deconvolution* plugin is available.
 
 ### 2. Prepare data files
 
 * **RNA-seq**
-  * Obtain the relevant count matrices and sample metadata from the original sources (e.g. GTEx v8 via dbGaP, institutional/local biorepository datasets).
+  * Obtain the relevant count matrices and sample metadata from GTEx v8 and GEO Series GSE311762.
   * Make sure that:
     * Sample identifiers in the count matrices and metadata match (`SAMPID` / column names).
     * Tissues, age groups and other covariates are coded consistently with the assumptions in the scripts.
-  * Optionally, adapt the header files in `data_headers/` to confirm that your data conform to the expected structure.
-* **IHC**
-  * Obtain the raw or pre-exported IHC images and associated phenotype/clinical data from the corresponding biobank or project.
-  * Ensure that image filenames and case identifiers match the IDs used in the clinical/phenotype tables and in the ROI measurement files.
-  * Use the header files in `data_headers/` as a template to verify that your tables have the expected column names and units.
+  * Optionally, adapt the header files in `Headers/Statistics RNA-Seq/` to confirm that your data conform to the expected structure.
+* **Legacy IHC macros** use TIFF images with consistent filenames and ROI identifiers.
 
 ### 3. Run DESeq2 normalisation (RNA-seq)
 
@@ -413,7 +373,7 @@ This section outlines a typical workflow to reproduce the analyses after obtaini
 
 ### 6. Brain site comparisons and clustering (RNA-seq)
 
-* Prepare a count matrix and metadata table for brain site analyses as specified in `data_headers/`.
+* Prepare a count matrix and metadata table for brain site analyses as specified in `Headers/Statistics RNA-Seq/`.
 * Edit file paths at the top of `Code/Statistics RNA-Seq/Limma_DifferentialExpression_BrainSites_SVA_SOM.R`.
 * Run the script. It will:
   * Normalise counts using edgeR (TMM) and voom.
@@ -422,7 +382,7 @@ This section outlines a typical workflow to reproduce the analyses after obtaini
   * Generate differential expression tables, heatmaps, SOM-based clusters, enrichment results, GSVA scores and ICA component summaries.
 * Save relevant outputs into a local folder of your choice (not version-controlled in this repository).
 
-### 7. IHC image preprocessing and measurement
+### 7. Legacy IHC image preprocessing and measurement
 
 * **Background harmonisation (optional but recommended for pale/low-stain tissue):**
   * In Fiji, open `Code/Statistics IHQ/IHC_Background_Removal.ijm`.
@@ -437,7 +397,7 @@ This section outlines a typical workflow to reproduce the analyses after obtaini
   * Open `Code/Statistics IHQ/ImageJ_ColorDeconvolution_BatchMeasurements.ijm`.
   * Place the ROI sets (if applicable) in the expected location or load them into ROI Manager before running the macro.
   * Run the macro on the folder containing cropped images; it will perform colour deconvolution, apply ROIs, and measure the chosen features.
-  * Export the ImageJ *Results* table as a tab-delimited file; this should match the structure documented in `IHC_ROI_measurements_header.tsv`.
+  * Export the ImageJ *Results* table as a tab-delimited file.
 
 ### 8. Post-hoc BH and Fisher’s combined p-values (RNA-seq)
 
@@ -449,7 +409,7 @@ This section outlines a typical workflow to reproduce the analyses after obtaini
 
 * Whenever a results table contains Ensembl IDs but not gene symbols:
   * Use `Code/Statistics RNA-Seq/EnsemblID_to_GeneSymbol_Mapping_biomaRt.R` to add gene symbols via `biomaRt`.
-  * Export annotated tables to be used in final figures/tables and in `figure_source_data/`.
+  * Export annotated tables to be used in final figures and tables.
 
 ### 10. Generate figure panels (RNA-seq)
 
@@ -474,21 +434,21 @@ If accepted, this README will be updated to include author names, contact detail
 
 ## Human subjects data
 
-This dataset contains de-identified data derived from human post-mortem brain tissue donors and from the Genotype-Tissue Expression (GTEx) project. All use of human biological material was approved by the Research Ethics Committee (CEP) of Hospital das Clínicas da Faculdade de Medicina da USP (HCFMUSP, CAPPesq), under Opinion number 5.803.114 and CAAE 52432220.5.0000.0068, as well as by the prior approvals that established the LIM15 brain biorepository. For the biorepository samples, the ethics committee granted a waiver of informed consent for secondary use of stored post-mortem material on the condition that only fully de-identified data would be shared. The GTEx component was used in accordance with GTEx/dbGaP data-use policies, and only de-identified expression data and non-identifying covariates are included in this Dryad submission.
+This dataset contains de-identified data derived from human post-mortem brain tissue donors and from the Genotype-Tissue Expression (GTEx) project. All use of human biological material was approved by the Research Ethics Committee (CEP) of Hospital das Clínicas da Faculdade de Medicina da USP (HCFMUSP, CAPPesq), under Opinion number 5.803.114 and CAAE 52432220.5.0000.0068, as well as by the prior approvals that established the LIM15 brain biorepository. For the biorepository samples, the ethics committee granted a waiver of informed consent for secondary use of stored post-mortem material on the condition that only fully de-identified data would be shared. The GTEx component was used in accordance with GTEx/dbGaP data-use policies, and only de-identified expression data and non-identifying covariates are included in the shared data.
 
 All direct personal identifiers have been removed from the dataset prior to deposition. No names, initials, hospital or autopsy numbers, medical record numbers, dates of birth or death, addresses, contact details, or other institution-specific identifiers are included in the shared files. Each donor is represented only by a study-specific code. Demographic and clinical variables are restricted to non-identifying fields such as age (or age group), sex, brain region, broad cause-of-death categories, presence/absence of major comorbidities, post-mortem interval, and relevant technical variables. No free-text clinical notes or other potentially identifying narrative information are provided.
 
-These de-identification procedures, together with the ethics approvals and consent waiver described above, ensure that the shared data comply with applicable legal and ethical guidelines and meet Dryad’s requirements for public release of human subjects data.
+These de-identification procedures, together with the ethics approvals and consent waiver described above, ensure that the shared data comply with applicable legal and ethical guidelines.
 
 ---
 
 ## Resubmission additions
 
-The following six files supplement the original deposit and are provided at the repository's top level. Extract `analysis_inputs.zip` there to create `data/` before running the additional analyses.
+The five scripts below are in `Resubmission additions/`. They require separate input files. If you have `analysis_inputs.zip`, extract it to create `data/` and use those files as inputs.
 
-| Added file | Purpose |
+| File | Purpose |
 | --- | --- |
-| `analysis_inputs.zip` | Ten analysis inputs under `data/`: local and GTEx expression tables, GTEx raw counts and cohort metadata, stored SLIT/ROBO age-test results, and the input for the original full-matrisome age analysis. These are analysis inputs, not header-only examples. |
+| `analysis_inputs.zip` | Ten analysis inputs under `data/`: local and GTEx expression tables, GTEx raw counts and cohort metadata, stored SLIT/ROBO age-test results, and the input for the original full-matrisome age analysis. |
 | `GTEx_Age_Target_BH.R` | Applies Benjamini–Hochberg correction to 126 stored SLIT/ROBO age-test rows in `data/gtex_age_raw.xlsx`, without refitting tests. Reports BH7 within region/test, BH35 across five individual regions/test, and BH42 including pooled `All`. |
 | `GTEx_Pathway_Age_Statistics.R` | Compares hippocampal expression between ages 60–79 and 20–59 using `data/gtex_pathway_age_expression.xlsx`. Reports Student, Welch and Mann–Whitney tests for all 45 pathway genes, with BH correction separately within each test. |
 | `GTEx_Sex_DESeq2.R` | Fits within-region male-versus-female DESeq2 models to the paired or unpaired GTEx raw-count and metadata files. Reports all-gene adjusted P values separately from BH correction across the 20 target comparisons. |
