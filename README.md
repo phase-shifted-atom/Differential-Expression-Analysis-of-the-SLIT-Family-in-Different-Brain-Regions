@@ -444,7 +444,7 @@ These de-identification procedures, together with the ethics approvals and conse
 
 ## Resubmission additions
 
-The five scripts below are in `Resubmission additions/`. Obtain `analysis_inputs.zip` through the manuscript’s reviewer-access instructions or the linked data archive once available. The ZIP contains the prepared inputs for the analyses below.
+The five scripts below and [analysis_inputs.zip](Resubmission%20additions/analysis_inputs.zip) are in `Resubmission additions/`. The ZIP contains the prepared inputs for these analyses.
 
 | File | Purpose |
 | --- | --- |
@@ -459,7 +459,7 @@ The five scripts below are in `Resubmission additions/`. Obtain `analysis_inputs
 
 Install Python 3 with `numpy`, `pandas`, `openpyxl` and `scipy >=1.11`. Install `readxl`, `effsize`, `rstatix`, `coin` and `data.table` in R, and install `DESeq2` through Bioconductor. The GTEx Welch script uses base R.
 
-Save `analysis_inputs.zip` in `Resubmission additions/`. The archive’s SHA-256 is `72091c4b77e83ea5f8c0a9d91c84359acd6c734c73bfd895e16175d034d50ac1`. From the root of the downloaded or cloned source tree, run:
+The SHA-256 of `analysis_inputs.zip` is `72091c4b77e83ea5f8c0a9d91c84359acd6c734c73bfd895e16175d034d50ac1`. From the root of the downloaded or cloned source tree, run:
 
 ```sh
 cd "Resubmission additions"
