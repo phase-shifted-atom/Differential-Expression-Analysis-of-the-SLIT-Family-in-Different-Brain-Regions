@@ -444,7 +444,7 @@ These de-identification procedures, together with the ethics approvals and conse
 
 ## Resubmission additions
 
-The five scripts below are in `Resubmission additions/`. They require separate input files. If you have `analysis_inputs.zip`, extract it to create `data/` and use those files as inputs.
+The five scripts below are in `Resubmission additions/`. Obtain `analysis_inputs.zip` through the manuscript’s reviewer-access instructions or the linked data archive once available. The ZIP contains the prepared inputs for the analyses below.
 
 | File | Purpose |
 | --- | --- |
@@ -455,4 +455,24 @@ The five scripts below are in `Resubmission additions/`. They require separate i
 | `GTEx_Sex_Welch.R` | Performs male-versus-female Welch comparisons for SLIT1–3 and ROBO2 across five regions, separately for the paired and unpaired GTEx expression tables, with BH correction across 20 comparisons per cohort. |
 | `Local_Sex_Welch.py` | Performs female-versus-male Welch comparisons for SLIT1–3 and ROBO2 across eight local regions using `data/local_sex_expression.xlsx`, with BH correction across 32 planned comparisons. Non-estimable comparisons remain present with missing statistics. |
 
-Command-line arguments are documented at the start of each script. Use separate, new output paths. The local script requires Python 3 with `numpy`, `pandas`, `openpyxl` and `scipy >=1.11`. The additional R scripts use `readxl`, `effsize`, `rstatix`, `coin`, `DESeq2` and `data.table` as applicable; the GTEx Welch script uses base R.
+### Run the resubmission analyses
+
+Install Python 3 with `numpy`, `pandas`, `openpyxl` and `scipy >=1.11`. Install `readxl`, `effsize`, `rstatix`, `coin` and `data.table` in R, and install `DESeq2` through Bioconductor. The GTEx Welch script uses base R.
+
+Save `analysis_inputs.zip` in `Resubmission additions/`. The archive’s SHA-256 is `72091c4b77e83ea5f8c0a9d91c84359acd6c734c73bfd895e16175d034d50ac1`. From the root of the downloaded or cloned source tree, run:
+
+```sh
+cd "Resubmission additions"
+unzip analysis_inputs.zip
+
+python3 Local_Sex_Welch.py data/local_sex_expression.xlsx results/local_sex.csv
+Rscript GTEx_Age_Target_BH.R data/gtex_age_raw.xlsx results/gtex_age_target_bh.csv
+Rscript GTEx_Pathway_Age_Statistics.R data/gtex_pathway_age_expression.xlsx results/pathway_age.csv
+
+for cohort in paired unpaired; do
+  Rscript GTEx_Sex_Welch.R "$cohort" "data/gtex_${cohort}_sex_expression.csv" "results/gtex_${cohort}_welch.csv"
+  Rscript GTEx_Sex_DESeq2.R "$cohort" "data/gtex_${cohort}_raw_counts.tsv" "data/gtex_${cohort}_metadata.csv" "results/gtex_${cohort}_deseq2"
+done
+```
+
+Use fresh output paths when rerunning the scripts. The additional `data/gtex_matrisome_age_expression.xlsx` workbook is the input for the original full-matrisome age analysis. Set `file_path` in a working copy of `AgeDifferentialExpression_Matrisome_Genes_ByTissue.R` to that workbook before running it.
