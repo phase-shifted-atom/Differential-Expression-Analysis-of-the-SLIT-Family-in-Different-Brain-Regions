@@ -105,8 +105,6 @@ Header/example files in `Headers/Statistics RNA-Seq/` document the expected inpu
     *Unit:* categorical.
   * `Age`: Age of the donor at death.\
     *Unit:* years.
-  * `DM2`: Indicator of type 2 diabetes status (`Y` / `N`).\
-    *Unit:* categorical (yes/no).
 * **`PostHoc_BH_and_Fisher_CombinedPvalues Headers.csv`**\
   Structure of wide tables used by `PostHoc_BH_and_Fisher_CombinedPvalues.R` when aggregating gene-level measures across brain regions or related contrasts.
   * `Brain Site`: Gene identifier (for the example file, an HGNC gene symbol such as `SEMA3F`, `WNT16`, `PLXND1`, …).\
