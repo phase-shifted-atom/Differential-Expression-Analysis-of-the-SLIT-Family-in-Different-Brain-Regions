@@ -41,7 +41,7 @@ The local RNA-seq data are available from [GEO Series GSE311762](https://www.ncb
   * GTEx v8 analyses used five brain regions (CER, FRO, HCP, HTL and SN). The paired cohort comprised 315 samples from 63 donors. The unpaired sex-sensitivity and grouped-age analyses used 962 samples from 313 donors.
   * Public inputs are available through the GTEx portal. Requests for restricted files follow the GTEx/dbGaP access procedures.
 * **IHC images and western blots**
-  * Supplementary Figures 1–3 present representative IHC and western blot images. High-resolution images, raw microscope files and full western blot scans are governed by biobank and ethics regulations and are not deposited here.
+  * Supplementary Figures 1–3 present representative IHC and western blot images. The [source TIFF for the bottom-right Membrane 2 panel in Supplementary Figure 2](supplementary-data/western-blot/figure-s2-membrane-2-bottom-right-source.tif) is available here. Other high-resolution images, raw microscope files and full western blot scans are governed by biobank and ethics regulations and are not deposited here.
 
 Researchers aiming to rerun the RNA-seq analyses should:
 
